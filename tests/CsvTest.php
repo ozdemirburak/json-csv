@@ -609,6 +609,17 @@ class CsvTest extends TestCase
     }
 
     #[Group('csv-v2')]
+    public function testNumericPreservesSubnormalValues(): void
+    {
+        $csv = (new Csv())->setConversionKey('numeric', true)
+            ->fromString("a,b,c,d\n3e-324,-7e-324,3e-308,0e-324\n");
+        $this->assertSame(
+            [['a' => '3e-324', 'b' => '-7e-324', 'c' => 3e-308, 'd' => 0.0]],
+            $csv->toArray()
+        );
+    }
+
+    #[Group('csv-v2')]
     public function testToArray(): void
     {
         $this->assertSame([['a' => '1', 'b' => ['c' => '2']]], (new Csv())->fromString("a,b.c\n1,2\n")->toArray());

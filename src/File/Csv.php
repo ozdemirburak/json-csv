@@ -249,8 +249,8 @@ final class Csv extends AbstractFile
         if (str_contains($mantissa, '.')) {
             $digits = rtrim($digits, '0');
         }
-        // Underflow to zero, or more digits than a float keeps
-        if (($digits !== '' && $number == 0) || strlen($digits) > 15) {
+        // Subnormal floats can lose significant digits even before underflow to zero.
+        if (($digits !== '' && abs($number) < PHP_FLOAT_MIN) || strlen($digits) > 15) {
             return $value;
         }
         return $number;
