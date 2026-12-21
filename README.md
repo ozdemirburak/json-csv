@@ -169,7 +169,7 @@ Values after the last header column are not included. Headers that contain the `
 | `enclosure`  | string | `"`     | CSV field enclosure, one character |
 | `escape`     | string | `''`    | CSV escape character. `''` reads RFC 4180 input; set `\` for the 1.x behavior |
 | `join`       | string | `.`     | Splits headers into nested keys. Set `_` for the 1.x behavior |
-| `numeric`    | bool   | `false` | Convert numeric strings to numbers. Values that would change stay strings: leading zeros or `+`, surrounding spaces, more than 15 significant digits, and values out of range |
+| `numeric`    | bool   | `false` | Convert numeric strings to numbers. Values that would change stay strings: leading zeros or `+`, surrounding spaces, more than 15 significant digits, subnormal floats, and values out of range |
 | `keep_empty` | bool   | `false` | Keep empty cells as `""`. By default empty cells are not included |
 | `lines`      | bool   | `false` | Write JSON Lines (one JSON object per line). Downloads then use the `.jsonl` extension |
 | `options`    | int    | `JSON_UNESCAPED_UNICODE \| JSON_UNESCAPED_SLASHES` | `json_encode` flags, e.g. add `JSON_PRETTY_PRINT`. Set `0` for the 1.x behavior |
